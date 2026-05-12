@@ -1,0 +1,206 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.page { background: var(--color-background-tertiary); min-height: 600px; display: flex; }
+.sidebar { width: 200px; min-width: 200px; background: var(--color-background-primary); border-right: 0.5px solid var(--color-border-tertiary); padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 8px; }
+.logo { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1rem; }
+.nav-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-text-secondary); padding: 6px 8px; border-radius: var(--border-radius-md); cursor: pointer; }
+.nav-item.active { background: var(--color-background-info); color: var(--color-text-info); }
+.nav-item i { font-size: 16px; }
+.nav-divider { font-size: 11px; color: var(--color-text-tertiary); margin: 8px 0 4px; padding-left: 8px; }
+.main { flex: 1; padding: 2rem 2.5rem; overflow-y: auto; }
+.page-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.5rem; }
+.stepper { display: flex; align-items: center; gap: 6px; margin-bottom: 2rem; font-size: 13px; }
+.step { color: var(--color-text-tertiary); }
+.step.active { color: var(--color-text-info); font-weight: 500; }
+.step-sep { color: var(--color-text-tertiary); font-size: 11px; }
+.section-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.25rem; }
+.section-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+.card-header { display: flex; align-items: center; gap: 12px; padding: 1rem 1.25rem; cursor: pointer; }
+.card-icon { width: 36px; height: 36px; border-radius: var(--border-radius-md); background: var(--color-background-info); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.card-icon i { font-size: 18px; color: var(--color-text-info); }
+.card-header-text { flex: 1; }
+.card-header-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.card-header-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.card-body { padding: 0 1.25rem 1.25rem; border-top: 0.5px solid var(--color-border-tertiary); }
+.info-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 1rem 0 0.5rem; }
+.info-label { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 4px; }
+.info-val { font-size: 13px; color: var(--color-text-primary); font-weight: 500; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); background: var(--color-background-warning); color: var(--color-text-warning); border: 0.5px solid var(--color-border-warning); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 1rem; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+.field label { font-size: 12px; color: var(--color-text-secondary); display: block; margin-bottom: 4px; }
+.field input, .field select, .field textarea { width: 100%; font-size: 13px; padding: 8px 10px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-primary); }
+.field textarea { resize: vertical; min-height: 80px; }
+.item-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-top: 1rem; }
+.item-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.item-number { font-size: 13px; font-weight: 500; color: var(--color-text-primary); display: flex; align-items: center; gap: 8px; }
+.item-number i { font-size: 16px; color: var(--color-text-secondary); }
+.item-form-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; }
+.item-form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.btn-remove { font-size: 12px; color: var(--color-text-danger); background: none; border: 0.5px solid var(--color-border-danger); border-radius: var(--border-radius-md); padding: 4px 10px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.btn-remove i { font-size: 14px; }
+.add-item-btn { width: 100%; margin-top: 1rem; padding: 10px; border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-lg); background: none; font-size: 13px; color: var(--color-text-info); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.add-item-btn i { font-size: 16px; }
+.total-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 1rem 0 0; font-size: 14px; color: var(--color-text-secondary); }
+.total-amount { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+.footer { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 0.5px solid var(--color-border-tertiary); margin-top: 1rem; }
+.btn-back { font-size: 13px; color: var(--color-text-secondary); background: none; border: 0.5px solid var(--color-border-secondary); border-radius: 999px; padding: 8px 20px; cursor: pointer; }
+.btn-next { font-size: 13px; color: #fff; background: #534AB7; border: none; border-radius: 999px; padding: 8px 24px; cursor: pointer; }
+.chevron { margin-left: auto; color: var(--color-text-tertiary); font-size: 16px; }
+</style>
+
+<div class="page">
+  <div class="sidebar">
+    <div class="logo">Truvi</div>
+    <div class="nav-item active"><i class="ti ti-plus" aria-hidden="true"></i> Report incident</div>
+    <div class="nav-item"><i class="ti ti-list" aria-hidden="true"></i> Incident list</div>
+    <div class="nav-item"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Status summary</div>
+    <div class="nav-divider">Settings</div>
+    <div class="nav-item"><i class="ti ti-world" aria-hidden="true"></i> Language</div>
+    <div style="flex:1"></div>
+    <div class="nav-item"><i class="ti ti-school" aria-hidden="true"></i> Learning hub</div>
+    <div class="nav-item"><i class="ti ti-logout" aria-hidden="true"></i> Log out</div>
+  </div>
+  <div class="main">
+    <div class="page-title">Report incident</div>
+    <div class="stepper">
+      <span class="step">Select</span><span class="step-sep">›</span>
+      <span class="step">Guidelines</span><span class="step-sep">›</span>
+      <span class="step active">Report incident</span><span class="step-sep">›</span>
+      <span class="step">Evidence</span><span class="step-sep">›</span>
+      <span class="step">Damage report</span>
+    </div>
+
+    <div class="section-title">Stay details &amp; what happened</div>
+    <div class="section-sub">Please fill in the booking information and describe the incident as accurately as possible</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+        <div class="card-header-text">
+          <div class="card-header-title">Guest &amp; booking information</div>
+          <div class="card-header-sub">This is the booking you chose on the previous step</div>
+        </div>
+        <i class="ti ti-chevron-up chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <div>
+            <div class="info-label">Guest</div>
+            <div class="info-val">John Cena</div>
+            <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">john@email.com</div>
+          </div>
+          <div>
+            <div class="info-label">Listing</div>
+            <div class="info-val">ClaysHouse</div>
+            <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">Faversham</div>
+          </div>
+          <div>
+            <div class="info-label">Check-in / out</div>
+            <div class="info-val">01 Jan 2026</div>
+            <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">02 Jan 2026</div>
+          </div>
+          <div>
+            <div class="info-label">Status</div>
+            <div style="margin-top:4px;"><span class="badge">Flagged</span></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Booking platform *</label>
+            <select><option value="">Select platform</option><option>Airbnb</option><option>Booking.com</option><option>Direct</option></select>
+          </div>
+          <div class="field">
+            <label>Booking reference *</label>
+            <input type="text" placeholder="e.g. HMAB12345" />
+          </div>
+          <div class="field">
+            <label>Number of guests *</label>
+            <input type="number" value="1" min="1" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+        <div class="card-header-text">
+          <div class="card-header-title">Incident description</div>
+          <div class="card-header-sub">Describe what happened and what caused it</div>
+        </div>
+        <i class="ti ti-chevron-up chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div style="padding-top:1rem;">
+          <div class="field">
+            <label>What happened? *</label>
+            <textarea placeholder="Describe the incident in as much detail as possible — what was damaged, how it was caused, and any relevant context about the guest's stay."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-box" aria-hidden="true"></i></div>
+        <div class="card-header-text">
+          <div class="card-header-title">Damaged or missing items</div>
+          <div class="card-header-sub">List every item you're claiming for — you'll attach evidence on the next step</div>
+        </div>
+        <i class="ti ti-chevron-up chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body" style="padding-top:1rem;">
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-number"><i class="ti ti-box" aria-hidden="true"></i> Item 1</div>
+            <button class="btn-remove"><i class="ti ti-trash" aria-hidden="true"></i> Remove</button>
+          </div>
+          <div class="item-form-row">
+            <div class="field">
+              <label>Item name *</label>
+              <input type="text" placeholder="e.g. Bedroom 1 nightstand" />
+            </div>
+            <div class="field">
+              <label>What happened? *</label>
+              <select><option>Damaged</option><option>Missing</option></select>
+            </div>
+            <div class="field">
+              <label>Item age *</label>
+              <select><option value="">Select</option><option>Under 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select>
+            </div>
+            <div class="field">
+              <label>Replacement cost *</label>
+              <input type="text" placeholder="£" />
+            </div>
+          </div>
+          <div class="item-form-row-2">
+            <div class="field">
+              <label>Original cost</label>
+              <input type="text" placeholder="£ (optional)" />
+            </div>
+            <div class="field">
+              <label>Brief description *</label>
+              <input type="text" placeholder="e.g. Cracked glass top, leg broken off" />
+            </div>
+          </div>
+        </div>
+
+        <button class="add-item-btn"><i class="ti ti-plus" aria-hidden="true"></i> Add another item</button>
+
+        <div class="total-row">
+          Total claim amount <span class="total-amount">£0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn-back">Back</button>
+      <button class="btn-next">Next: add evidence →</button>
+    </div>
+  </div>
+</div>
